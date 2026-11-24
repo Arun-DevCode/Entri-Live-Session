@@ -12,6 +12,5 @@ export default function useFetch(url) {
       }),
     );
   }
-  console.log(cache.get("https://fakestoreapi.com/products"))
   return use(cache.get(url));
 }
