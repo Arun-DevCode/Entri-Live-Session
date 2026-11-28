@@ -1,19 +1,26 @@
-const mongoose = require("mongoose")
+const mongoose = require("mongoose");
 
 // Role Schema
-const Permissions = mongoose.schema({
-    code : {
-        type : string,
-        unique : true
-    }
-    roleId : {
-            type : mongoose.schema.type.ObjectId,
-            require : true
-            unique : true
-            ref : "Role"
-        },
-},{timestamps:true})
+const Permissions = mongoose.Schema(
+  {
+    code: {
+      type: String,
+      unique: true,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      require: true,
+      unique: true,
+      ref: "User",
+    },
+  },
+  { timestamps: true },
+);
 
-const PermissionModel = mongoose.model("Permission", Permissions,'permissions')
+const PermissionModel = mongoose.model(
+  "Permission",
+  Permissions,
+  "permissions",
+);
 
-module.exports = PermissionModel
+module.exports = PermissionModel;

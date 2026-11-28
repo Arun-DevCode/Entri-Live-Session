@@ -3,20 +3,23 @@ const mongoose = require("mongoose");
 //* Create: Users Schema
 const Account = mongoose.Schema(
   {
-    name: String,
+    name: {
+      type: String,
+      require: true,
+    },
     email: {
       type: String,
       unique: true,
     },
-    password: String,
+    password: {
+      type: String,
+      require: true,
+    },
   },
   { timestamps: true },
 );
 
 // Create Model
 const UserModel = mongoose.model("User", Account, "users");
-
-// Indexing
-// Account.index({email : 1});
 
 module.exports = UserModel;

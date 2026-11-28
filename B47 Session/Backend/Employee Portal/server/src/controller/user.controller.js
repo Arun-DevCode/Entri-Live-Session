@@ -69,7 +69,7 @@ async function loginAccount(req, res) {
     res.status(200).json({
       success: true,
       message: "User LoggedIn Success..",
-      accessKey : accessToken
+      accessKey: accessToken,
     });
   } catch (err) {
     console.log(err.message);
@@ -78,7 +78,11 @@ async function loginAccount(req, res) {
 }
 
 function forgetPassword(req, res) {
-  res.json({ message: "Password Updated..", user : req.body });
+  res.json({
+    message: "Password Updated..",
+    reqBODY: req.body,
+    reqUSER: req.user,
+  });
 }
 
 function DeactiveAccount(req, res) {

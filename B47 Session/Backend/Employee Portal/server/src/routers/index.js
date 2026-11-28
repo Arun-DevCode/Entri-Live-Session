@@ -16,7 +16,7 @@ const {
 
 //Middlware
 // const { checkPermission } = require("../middleware/permission.middleware");
-const { reqValidator } = require("../middleware/validate");
+const { authenticate } = require("../middleware/auth.middleware");
 /*
   @route - GET
   @handler - createUserAccount
@@ -27,7 +27,7 @@ UserRouter.post("/create-account", createUserAccount);
 
 UserRouter.post("/login", loginAccount);
 
-UserRouter.patch("/forget-password", reqValidator, forgetPassword);
+UserRouter.patch("/forget-password", authenticate, forgetPassword);
 
 UserRouter.delete("/deactive-account", DeactiveAccount);
 

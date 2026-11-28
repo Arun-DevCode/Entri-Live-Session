@@ -5,6 +5,7 @@ function App(){
   const isUserLoggedIn = true;
   return (
     <div>
+      {/* Write a code to filter user category */}
       { !isUserLoggedIn ? <SignInForm/> : <SignUpForm/>}
       </div>
   )

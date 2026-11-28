@@ -10,7 +10,7 @@ async function genSignToken(payload) {
 
     // Generate Token
     const key = process.env.JWT_SECRET_KEY || "entri@26";
-    const ValidToken = await jwt.sign(payload, key, { expiresIn: "20s" });
+    const ValidToken = await jwt.sign(payload, key, { expiresIn: "24h" });
     if (!ValidToken) throw new Error("Failed to Generate Token");
 
     // Return token
@@ -27,17 +27,14 @@ async function verifySignToken(token) {
     if (!token) throw new Error("No token Provided!");
 
     // Verify
-    const secretKey =  process.env.JWT_SECRET_KEY ?? "entri@2026"
-    const isValidPayload = await jwt.verify(
-      token,
-      secretKey
-    );
+    const secretKey = process.env.JWT_SECRET_KEY ?? "entri@2026";
+    const isValidPayload = await jwt.verify(token, secretKey);
     if (!isValidPayload)
       throw new Error("Unauthorized accesss! Please register");
 
     return isValidPayload;
   } catch (err) {
-    return err
+    return err;
   }
 }
 
@@ -67,4 +64,4 @@ async function withHashCompare() {
   } catch (error) {}
 }
 
-module.exports = { genSignToken, genHash, withHashCompare,verifySignToken };
+module.exports = { genSignToken, genHash, withHashCompare, verifySignToken };
